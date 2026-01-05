@@ -1,0 +1,269 @@
+.services {
+  position: relative;
+  padding: clamp(3rem, 8vw, 8rem) clamp(1rem, 4vw, 2rem);
+  padding-top: max(clamp(3rem, 8vw, 8rem), env(safe-area-inset-top));
+  padding-bottom: max(clamp(3rem, 8vw, 8rem), env(safe-area-inset-bottom));
+  z-index: 2;
+  overflow-x: hidden;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: clamp(2rem, 5vw, 4rem);
+  padding: clamp(2rem, 5vw, 3rem) clamp(1.5rem, 4vw, 2.5rem);
+  background: rgba(26, 26, 46, 0.3);
+  backdrop-filter: blur(10px);
+  border: 4px solid rgba(135, 135, 250, 0.3);
+  border-radius: 24px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+  position: relative;
+  overflow: visible;
+  animation: neon-border-pulse-text 2s ease-in-out infinite alternate;
+  isolation: isolate;
+}
+
+.section-header::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  right: -4px;
+  bottom: -4px;
+  border-radius: 24px;
+  background: rgba(135, 135, 250, 0.3);
+  background-size: 200% 200%;
+  z-index: -1;
+  opacity: 0.6;
+  animation: neon-border-pulse-text-glow 2s ease-in-out infinite alternate;
+  filter: blur(6px);
+  pointer-events: none;
+}
+
+@keyframes neon-border-pulse-text {
+  0% {
+    border-color: rgba(135, 135, 250, 0.3);
+  }
+  100% {
+    border-color: rgba(135, 135, 250, 0.4);
+  }
+}
+
+@keyframes neon-border-pulse-text-glow {
+  0% {
+    opacity: 0.5;
+    background-position: 0% 50%;
+    filter: blur(5px);
+  }
+  100% {
+    opacity: 0.8;
+    background-position: 100% 50%;
+    filter: blur(8px);
+  }
+}
+
+.section-title {
+  font-size: clamp(1.75rem, 6vw, 3rem);
+  font-weight: 800;
+  margin-bottom: clamp(1rem, 3vw, 1.5rem);
+  line-height: 1.2;
+}
+
+.section-description {
+  font-size: clamp(0.95rem, 3vw, 1.25rem);
+  color: var(--text-secondary);
+  max-width: 700px;
+  margin: 0 auto;
+  line-height: 1.6;
+  padding: 0 clamp(0.5rem, 2vw, 1rem);
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(1rem, 3vw, 2rem);
+  margin-top: clamp(2rem, 5vw, 4rem);
+  padding: 0 clamp(0.5rem, 2vw, 1rem);
+}
+
+@media (min-width: 640px) {
+  .services-grid {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  }
+}
+
+.service-card {
+  background: rgba(26, 26, 46, 0.3);
+  backdrop-filter: blur(10px);
+  border: 4px solid rgba(135, 135, 250, 0.3);
+  border-radius: 24px;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: visible;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  animation: neon-border-pulse-text 2s ease-in-out infinite alternate;
+  isolation: isolate;
+}
+
+.service-card::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  right: -4px;
+  bottom: -4px;
+  border-radius: 24px;
+  background: rgba(135, 135, 250, 0.3);
+  background-size: 200% 200%;
+  z-index: -1;
+  opacity: 0.6;
+  animation: neon-border-pulse-text-glow 2s ease-in-out infinite alternate;
+  filter: blur(6px);
+  pointer-events: none;
+}
+
+.service-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(135, 135, 250, 0.2);
+}
+
+.service-header {
+  margin-bottom: 1.5rem;
+}
+
+.service-title {
+  font-size: clamp(1.25rem, 4vw, 1.75rem);
+  font-weight: 700;
+  margin-bottom: clamp(0.5rem, 1.5vw, 0.5rem);
+  color: var(--text-primary);
+}
+
+.service-price {
+  font-size: clamp(1rem, 3vw, 1.25rem);
+  font-weight: 600;
+  background: linear-gradient(135deg, #6366f1, #1e3a8a);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.service-description {
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: clamp(1.5rem, 3vw, 2rem);
+  flex-grow: 1;
+  font-size: clamp(0.875rem, 2.5vw, 1rem);
+}
+
+.service-features {
+  list-style: none;
+  margin-bottom: 2rem;
+}
+
+.service-feature {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+  color: var(--text-secondary);
+  font-size: clamp(0.875rem, 2.5vw, 0.95rem);
+}
+
+.check-icon {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #6366f1, #1e3a8a);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 0.75rem;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+.service-button {
+  padding: clamp(0.875rem, 2vw, 1rem) clamp(1.5rem, 4vw, 2rem);
+  min-height: 44px; /* Tamanho mínimo de toque */
+  background: linear-gradient(135deg, #6366f1, #1e3a8a);
+  color: white;
+  text-decoration: none;
+  border: 2px solid #5b21b6;
+  border-radius: 50px;
+  text-align: center;
+  font-weight: 600;
+  font-size: clamp(0.9rem, 2.5vw, 1rem);
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: auto;
+  width: 100%;
+  position: relative;
+  overflow: visible;
+  box-shadow: 0 10px 30px rgba(99, 102, 241, 0.3);
+  animation: neon-pulse 2s ease-in-out infinite alternate;
+  isolation: isolate;
+}
+
+.service-button::before {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: -3px;
+  right: -3px;
+  bottom: -3px;
+  border-radius: 50px;
+  background: rgba(135, 135, 250, 0.3);
+  background-size: 200% 200%;
+  z-index: -1;
+  opacity: 0.7;
+  animation: neon-border-pulse 2s ease-in-out infinite alternate;
+  filter: blur(4px);
+  pointer-events: none;
+}
+
+@keyframes neon-border-pulse {
+  0% {
+    opacity: 0.6;
+    background-position: 0% 50%;
+    filter: blur(5px);
+  }
+  100% {
+    opacity: 0.9;
+    background-position: 100% 50%;
+    filter: blur(8px);
+  }
+}
+
+@keyframes neon-pulse {
+  0% {
+    border-color: #5b21b6;
+  }
+  100% {
+    border-color: #6d28d9;
+  }
+}
+
+.service-button:hover {
+  transform: translateY(-2px);
+  border-color: #6d28d9;
+  box-shadow: 0 10px 30px rgba(99, 102, 241, 0.4);
+}
+
+.service-button:hover::before {
+  opacity: 1;
+  filter: blur(10px);
+}
+
+/* Media queries removidas - agora usando mobile-first com clamp() */
+

@@ -1,0 +1,10 @@
+.app {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh; /* Fallback para navegadores modernos */
+  overflow-x: hidden;
+  z-index: 1;
+  max-width: 100vw;
+}
+

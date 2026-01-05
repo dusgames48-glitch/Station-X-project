@@ -1,0 +1,81 @@
+.logo-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-svg,
+.logo-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.logo-text {
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: #1e3a8a;
+  margin-top: 0.5rem;
+  letter-spacing: -0.02em;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+}
+
+/* Tamanhos responsivos com clamp() */
+.logo-small .logo-svg,
+.logo-small .logo-image {
+  width: clamp(60px, 15vw, 80px);
+}
+
+.logo-small .logo-text {
+  font-size: clamp(0.875rem, 2.5vw, 1rem);
+  margin-top: 0.25rem;
+}
+
+.logo-default .logo-svg,
+.logo-default .logo-image {
+  width: clamp(120px, 30vw, 200px);
+}
+
+.logo-large .logo-svg,
+.logo-large .logo-image {
+  width: clamp(180px, 40vw, 300px);
+  max-width: 100%;
+}
+
+.logo-large .logo-text {
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  margin-top: 0.75rem;
+}
+
+.logo-xlarge .logo-svg,
+.logo-xlarge .logo-image {
+  width: clamp(240px, 50vw, 400px);
+  max-width: 100%;
+}
+
+.logo-xlarge .logo-text {
+  font-size: clamp(2rem, 5vw, 2.5rem);
+  margin-top: 1rem;
+}
+
+/* Animações sutis */
+.logo-container {
+  transition: transform 0.3s ease;
+}
+
+.logo-container:hover {
+  transform: scale(1.05);
+}
+
+.logo-image {
+  transition: transform 0.3s ease;
+}
+
+.logo-container:hover .logo-image {
+  transform: scale(1.05);
+}
+
